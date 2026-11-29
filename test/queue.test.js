@@ -15,13 +15,13 @@ describe('Queue', () => {
 
   it('tracks size and peeks without removing', () => {
     const queue = new Queue();
-    assert.equal(queue.size, 0);
+    assert.equal(queue.size(), 0);
     assert.equal(queue.peek(), undefined);
     queue.enqueue(1);
     queue.enqueue(2);
-    assert.equal(queue.size, 2);
+    assert.equal(queue.size(), 2);
     assert.equal(queue.peek(), 1);
-    assert.equal(queue.size, 2);
+    assert.equal(queue.size(), 2);
   });
 
   it('returns undefined when empty and works again after emptying', () => {

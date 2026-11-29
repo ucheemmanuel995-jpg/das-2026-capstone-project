@@ -14,7 +14,7 @@ export class Queue {
   #tail = null;
   #size = 0;
 
-  get size() {
+  size() {
     return this.#size;
   }
 

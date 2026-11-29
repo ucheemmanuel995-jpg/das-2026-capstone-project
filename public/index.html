@@ -3,12 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Event Ticketing</title>
+    <title>Events · Event Ticketing</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script type="module" src="/js/pages/home.js"></script>
   </head>
   <body>
-    <main>
-      <h1>Event Ticketing</h1>
-      <p>The Build 3 server is running.</p>
+    <a class="skip-link" href="#main">Skip to the events</a>
+    <header id="site-header" class="site-header"></header>
+    <main id="main">
+      <h1>Find an event</h1>
+      <form id="filters" class="filters" role="search" novalidate aria-label="Search and filter events"></form>
+      <div id="results-status" class="results-status" role="status" aria-live="polite"></div>
+      <ul id="results" class="event-list"></ul>
     </main>
   </body>
 </html>

@@ -1,8 +1,8 @@
 // Build 1: the domain core, running entirely in memory.
 // No server, no database. Just objects, Maps and rules.
-// Build 4 replaces this file with services + repositories.
+// Build 4 keeps these rules: the services in src/services/ reuse them and add the repository.
 
-import { newId, referenceCode } from './ids.js';
+import { newId, newReference } from './ids.js';
 import { Queue } from './waitlistQueue.js';
 import { DomainError } from './errors.js';
 import { summarizeEvent } from './eventSearch.js';
@@ -49,7 +49,8 @@ function getEvent(store, eventId) {
 }
 
 export function createEvent(store, { title, city, venue = '', startsAt, organizerId }) {
-  const date = new Date(startsAt);
+  // A string only: new Date(null) is 1970 and new Date(0) is also "valid", which is never what a caller meant.
+  const date = new Date(typeof startsAt === 'string' ? startsAt : Number.NaN);
   if (Number.isNaN(date.getTime())) {
     throw new DomainError('VALIDATION', 'startsAt must be a valid date');
   }
@@ -58,7 +59,7 @@ export function createEvent(store, { title, city, venue = '', startsAt, organize
     organizerId,
     title: requireText(title, 'Title'),
     city: requireText(city, 'City'),
-    venue: String(venue).trim(),
+    venue: typeof venue === 'string' ? venue.trim() : requireText(venue, 'Venue'),
     startsAt: date.toISOString(),
     status: 'draft',
     tierIds: [],
@@ -94,6 +95,13 @@ export function publishEvent(store, eventId) {
   return event;
 }
 
+// Takes an event off the public list again. Whether bookings stop that is a decision for the service layer.
+export function unpublishEvent(store, eventId) {
+  const event = getEvent(store, eventId);
+  event.status = 'draft';
+  return event;
+}
+
 // What the public event list is built from. Drafts are hidden unless asked for.
 export function listEventSummaries(store, { publishedOnly = true } = {}) {
   return [...store.events.values()]
@@ -121,7 +129,7 @@ export function bookTickets(store, tierId, userId, quantity) {
 
   let reference;
   do {
-    reference = referenceCode();
+    reference = newReference();
   } while (store.bookingsByReference.has(reference));
 
   const booking = {
@@ -164,7 +172,7 @@ export function joinWaitlist(store, tierId, userId, quantity) {
   }
   const queue = store.waitlists.get(tierId);
   queue.enqueue({ userId, quantity });
-  return { position: queue.size };
+  return { position: queue.size() };
 }
 
 // Strict first-in-first-out: only the person at the head of the line is considered.
