@@ -1,6 +1,5 @@
-# Runs the whole test suite on every push and every pull request.
-# A failing test makes `npm test` exit with an error, which shows as a failed check on GitHub.
-# No secrets are needed: the tests create their own throw-away secrets and use in-memory or temporary databases.
+
+# Runs the whole test suite on every push and pull request.
 name: CI
 
 on:
@@ -18,6 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # There are no dependencies to install (native Node modules only), so no `npm ci` step.
+          cache: npm
       - run: node --version
+      - run: npm ci
       - run: npm test
