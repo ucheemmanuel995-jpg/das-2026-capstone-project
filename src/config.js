@@ -4,6 +4,15 @@ import { fileURLToPath } from 'node:url';
 export const DATABASE_PATH =
   process.env.DATABASE_PATH || fileURLToPath(new URL('../data/ticketing.db', import.meta.url));
 
+// Which database the server uses: 'sqlite' (the default: a local file, for development) or 'turso' (hosted libSQL).
+// The Turso values are secrets: they come from the environment (.env locally, the host's dashboard in production).
+export const DATABASE_DRIVER = (process.env.DATABASE_DRIVER || 'sqlite').trim().toLowerCase();
+if (!['sqlite', 'turso'].includes(DATABASE_DRIVER)) {
+  throw new RangeError(`DATABASE_DRIVER must be "sqlite" or "turso" (got "${DATABASE_DRIVER}")`);
+}
+export const TURSO_DATABASE_URL = process.env.TURSO_DATABASE_URL || '';
+export const TURSO_AUTH_TOKEN = process.env.TURSO_AUTH_TOKEN || '';
+
 const portValue = process.env.PORT;
 export const PORT = portValue === undefined || portValue === '' ? 3000 : Number(portValue);
 

@@ -14,7 +14,7 @@ const ORGANIZER_NAME = /^(org|o$|intruder)/;
 const STAFF_NAME = /^staff/;
 
 export async function startTestApp({ paymentGateway = mockPaymentGateway, makeBackend = backends[0][1], auth = {}, clock = createFakeClock('2026-11-20T12:00:00.000Z'), ...options } = {}) {
-  const backend = makeBackend();
+  const backend = await makeBackend();
   const app = createApplication({
     repository: backend.repository,
     paymentGateway,
@@ -52,7 +52,17 @@ export async function startTestApp({ paymentGateway = mockPaymentGateway, makeBa
       payload = JSON.stringify(body);
       requestHeaders['content-type'] ??= 'application/json';
     }
-    const response = await fetch(`${baseUrl}${path}`, { method, headers: requestHeaders, body: payload });
+    let response;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        response = await fetch(`${baseUrl}${path}`, { method, headers: requestHeaders, body: payload });
+        break;
+      } catch (error) {
+        const code = error?.cause?.code ?? error?.code;
+        if (code !== 'ECONNRESET' || attempt === 2) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 25));
+      }
+    }
     const text = await response.text();
     let json;
     try {
@@ -65,7 +75,7 @@ export async function startTestApp({ paymentGateway = mockPaymentGateway, makeBa
 
   async function close() {
     await new Promise((resolve, reject) => app.server.close((error) => (error ? reject(error) : resolve())));
-    backend.close();
+    await backend.close();
   }
 
   // Set-up most tests need: an organizer creates an event, adds tiers and publishes it.

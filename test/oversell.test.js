@@ -25,8 +25,8 @@ const fulfilled = (results) => results.filter((r) => r.status === 'fulfilled');
 for (const [name, makeBackend] of backends) {
   describe(`overselling (${name} repository)`, () => {
     let backend;
-    beforeEach(() => {
-      backend = makeBackend();
+    beforeEach(async () => {
+      backend = await makeBackend();
     });
     afterEach(() => backend.close());
 

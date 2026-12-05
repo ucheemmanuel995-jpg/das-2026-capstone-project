@@ -38,8 +38,8 @@ for (const [name, makeBackend] of backends) {
     const stored = (id) => backend.repository.bookings.get(id);
     const entry = (id) => backend.repository.waitlist.get(id);
 
-    beforeEach(() => {
-      backend = makeBackend();
+    beforeEach(async () => {
+      backend = await makeBackend();
       clock = createFakeClock('2026-12-01T10:00:00.000Z'); // the event is 19 days away
       refunds = [];
       const gateway = { charge: mockGateway.charge, refund: async (request) => { refunds.push(request); return mockGateway.refund(request); } };

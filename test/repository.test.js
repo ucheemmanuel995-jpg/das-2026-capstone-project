@@ -17,7 +17,7 @@ for (const [name, makeBackend] of backends) {
     let backend;
     let repository;
     beforeEach(async () => {
-      backend = makeBackend();
+      backend = await makeBackend();
       repository = backend.repository;
       await repository.events.create(event());
       await repository.tiers.create(tier());
