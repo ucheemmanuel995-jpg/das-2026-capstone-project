@@ -1,18 +1,36 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Log in · Event Ticketing</title>
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Welcome | Event Ticketing</title>
     <link rel="stylesheet" href="/css/styles.css">
     <script type="module" src="/js/pages/login.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the content</a>
     <header id="site-header" class="site-header"></header>
-    <main id="main">
-      <h1>Log in</h1>
-      <div id="view"></div>
+
+    <main id="main" class="auth-main">
+      <section class="auth-layout">
+        <div class="auth-welcome">
+          <span class="hero-eyebrow">YOUR NEXT EXPERIENCE STARTS HERE</span>
+          <h1>Every great experience starts with a ticket.</h1>
+          <p>Join our community, discover exciting events and keep all your bookings in one place.</p>
+          <div class="auth-decoration" aria-hidden="true">
+            <span>✦</span>
+            <div class="auth-mini-ticket">YOUR NEXT ADVENTURE AWAITS</div>
+          </div>
+        </div>
+
+        <section class="auth-panel" aria-labelledby="auth-title">
+          <span class="section-eyebrow">WELCOME TO EVENT TICKETING</span>
+          <h2 id="auth-title">Your account</h2>
+          <div id="view"></div>
+        </section>
+      </section>
     </main>
   </body>
 </html>

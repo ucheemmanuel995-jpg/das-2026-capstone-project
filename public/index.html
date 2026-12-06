@@ -1,20 +1,60 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Events · Event Ticketing</title>
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="Discover events, explore experiences and book your tickets with ease.">
+    <title>Discover Events | Event Ticketing</title>
     <link rel="stylesheet" href="/css/styles.css">
     <script type="module" src="/js/pages/home.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to the events</a>
+
     <header id="site-header" class="site-header"></header>
+
     <main id="main">
-      <h1>Find an event</h1>
-      <form id="filters" class="filters" role="search" novalidate aria-label="Search and filter events"></form>
-      <div id="results-status" class="results-status" role="status" aria-live="polite"></div>
-      <ul id="results" class="event-list"></ul>
+      <section class="hero">
+        <div class="hero-content">
+          <span class="hero-eyebrow">YOUR NEXT EXPERIENCE STARTS HERE</span>
+          <h1>Discover events.<br>Make <span>memories.</span></h1>
+          <p>
+            Find exciting experiences, connect with your interests
+            and book your next unforgettable event.
+          </p>
+          <a class="button primary hero-button" href="#discover">Explore events <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-ticket">
+            <span class="ticket-symbol">✦</span>
+            <span class="ticket-label">YOUR NEXT EXPERIENCE</span>
+            <span class="ticket-title">Good times<br>start here.</span>
+            <span class="ticket-footer">DISCOVER · BOOK · EXPERIENCE</span>
+          </div>
+          <div class="hero-sparkle sparkle-one">✦</div>
+          <div class="hero-sparkle sparkle-two">✧</div>
+        </div>
+      </section>
+
+      <section class="discover-section" id="discover">
+        <div class="section-heading">
+          <div>
+            <span class="section-eyebrow">EXPLORE WHAT'S HAPPENING</span>
+            <h2>Find your next event</h2>
+            <p>Search experiences and find the right event for you.</p>
+          </div>
+        </div>
+
+        <form id="filters" class="filters" role="search" novalidate aria-label="Search and filter events"></form>
+
+        <div id="results-status" class="results-status" role="status" aria-live="polite"></div>
+        <ul id="results" class="event-list"></ul>
+      </section>
     </main>
   </body>
 </html>
